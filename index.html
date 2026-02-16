@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SOP Alur Proses</title>
+<title>SOP Nasabah — KRESA</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -18,6 +18,8 @@
     --green: #22c55e;
     --yellow: #fbbf24;
     --red: #f87171;
+    --orange: #fb923c;
+    --blue: #60a5fa;
     --text: #e2e8f0;
     --muted: #94a3b8;
     --dim: #475569;
@@ -32,532 +34,782 @@
     min-height: 100vh;
   }
 
-  /* Topbar */
+  /* ── Topbar ── */
   .topbar {
     background: var(--surface);
     border-bottom: 1px solid var(--border);
     padding: 12px 24px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
+    display: flex; align-items: center; gap: 10px;
+    position: sticky; top: 0; z-index: 200;
   }
-
   .topbar-title { font-weight: 700; font-size: 15px; }
-
   .topbar-live {
     margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 11px;
-    color: var(--green);
-    font-weight: 600;
+    display: flex; align-items: center; gap: 6px;
+    font-size: 11px; color: var(--green); font-weight: 600;
   }
-
   .live-dot {
     width: 7px; height: 7px;
-    background: var(--green);
-    border-radius: 50%;
+    background: var(--green); border-radius: 50%;
     animation: pulse 2s infinite;
   }
-
   @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
-  /* Hero */
-  .hero {
-    text-align: center;
-    padding: 40px 24px 28px;
+  /* ── Main nav ── */
+  .main-nav {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    display: flex; justify-content: center;
+    gap: 4px; padding: 10px 16px;
+    position: sticky; top: 49px; z-index: 190;
+  }
+  .mnav {
+    padding: 9px 22px; border-radius: 100px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent; color: var(--muted);
+    transition: all 0.2s;
+  }
+  .mnav:hover { color: var(--text); border-color: var(--dim); }
+  .mnav.active {
+    background: rgba(124,111,247,0.15);
+    border-color: var(--purple); color: var(--purple-light);
   }
 
+  /* ── Pages ── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── Hero ── */
+  .hero { text-align: center; padding: 36px 24px 28px; }
+  .hero-icon {
+    width: 60px; height: 60px;
+    background: rgba(124,111,247,0.12);
+    border: 1px solid rgba(124,111,247,0.25);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px; margin: 0 auto 14px;
+  }
   .hero h1 {
-    font-size: clamp(22px, 4vw, 32px);
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    margin-bottom: 8px;
+    font-size: clamp(20px,4vw,30px);
+    font-weight: 800; letter-spacing: -0.5px; margin-bottom: 8px;
   }
-
   .hero-sub { color: var(--muted); font-size: 13px; }
 
-  /* Flow container */
-  .flow-wrap {
-    max-width: 560px;
-    margin: 0 auto;
-    padding: 0 20px 80px;
+  /* ── Sub tabs (produk) ── */
+  .tabs {
+    display: flex; justify-content: center;
+    gap: 8px; padding: 0 24px 28px; flex-wrap: wrap;
+  }
+  .tab {
+    padding: 9px 18px; border-radius: 100px;
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--surface); color: var(--muted);
+    transition: all 0.2s;
+  }
+  .tab:hover { color: var(--text); border-color: var(--dim); }
+  .tab.t1.active { background: rgba(96,165,250,0.12);  border-color: var(--blue);   color: var(--blue); }
+  .tab.t2.active { background: rgba(45,212,191,0.12);  border-color: var(--teal);   color: var(--teal); }
+  .tab.t3.active { background: rgba(251,191,36,0.12);  border-color: var(--yellow); color: var(--yellow); }
+
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; animation: fadeUp 0.35s ease both; }
+
+  /* ── Flow wrap ── */
+  .flow-wrap { max-width: 560px; margin: 0 auto; padding: 0 20px 80px; }
+  .content   { max-width: 680px; margin: 0 auto; padding: 0 20px 80px; }
+
+  @keyframes fadeUp {
+    from { opacity:0; transform:translateY(10px); }
+    to   { opacity:1; transform:translateY(0); }
   }
 
-  /* START / END node */
-  .node-cap {
-    display: flex;
-    justify-content: center;
-    margin-bottom: 0;
-  }
-
-  .cap-pill {
-    background: rgba(124,111,247,0.15);
-    border: 2px solid var(--purple);
-    color: var(--purple-light);
-    font-weight: 700;
-    font-size: 13px;
-    letter-spacing: 2px;
-    padding: 10px 32px;
-    border-radius: 100px;
-  }
-
-  .cap-pill.end {
-    background: rgba(34,197,94,0.1);
-    border-color: var(--green);
-    color: var(--green);
-  }
-
-  /* Arrow */
-  .arrow {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-    margin: 0;
-  }
-
-  .arrow-line {
-    width: 2px;
-    height: 28px;
-    background: var(--border);
-  }
-
+  /* ── Arrow ── */
+  .arrow { display: flex; flex-direction: column; align-items: center; }
+  .arrow-line { width: 2px; height: 26px; background: var(--border); }
   .arrow-head {
-    width: 0; height: 0;
+    width:0; height:0;
     border-left: 7px solid transparent;
     border-right: 7px solid transparent;
     border-top: 9px solid var(--border);
   }
 
-  /* Step card */
+  /* ── Cap START/END ── */
+  .node-cap { display: flex; justify-content: center; }
+  .cap-pill {
+    background: rgba(124,111,247,0.15);
+    border: 2px solid var(--purple);
+    color: var(--purple-light);
+    font-weight: 700; font-size: 13px;
+    letter-spacing: 2px; padding: 10px 32px; border-radius: 100px;
+  }
+  .cap-pill.end {
+    background: rgba(34,197,94,0.1);
+    border-color: var(--green); color: var(--green);
+  }
+
+  /* ── Step card ── */
   .step-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 18px 20px;
+    border-radius: 14px; padding: 18px 20px;
     transition: border-color 0.2s, transform 0.15s;
     animation: fadeUp 0.4s ease both;
   }
-
-  .step-card:hover {
-    border-color: var(--purple);
-    transform: translateY(-2px);
-  }
-
-  .step-top {
-    display: flex;
-    align-items: flex-start;
-    gap: 14px;
-  }
-
+  .step-card:hover { border-color: var(--purple); transform: translateY(-2px); }
+  .step-top { display: flex; align-items: flex-start; gap: 14px; }
   .step-icon {
-    width: 40px; height: 40px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
+    width: 40px; height: 40px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
   }
-
   .step-info { flex: 1; }
-
-  .step-num {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 3px;
-  }
-
-  .step-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin-bottom: 5px;
-  }
-
-  .step-desc {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.6;
-  }
-
+  .step-num  { font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:3px; }
+  .step-title { font-size:15px; font-weight:700; margin-bottom:5px; }
+  .step-desc  { font-size:12px; color:var(--muted); line-height:1.6; }
   .step-desc strong { color: var(--text); }
+  .step-tags  { display:flex; gap:6px; margin-top:10px; flex-wrap:wrap; }
 
-  .step-tags {
-    display: flex;
-    gap: 6px;
-    margin-top: 10px;
-    flex-wrap: wrap;
-  }
-
-  .tag {
-    font-size: 11px;
-    font-weight: 600;
-    padding: 3px 10px;
-    border-radius: 100px;
-  }
-
-  .tag-green { background: rgba(34,197,94,0.1); color: var(--green); }
-  .tag-purple { background: rgba(124,111,247,0.1); color: var(--purple-light); }
-  .tag-teal { background: rgba(45,212,191,0.1); color: var(--teal); }
-  .tag-yellow { background: rgba(251,191,36,0.1); color: var(--yellow); }
-  .tag-red { background: rgba(248,113,113,0.1); color: var(--red); }
-
-  /* Icon backgrounds */
-  .bg-purple { background: rgba(124,111,247,0.12); }
-  .bg-teal   { background: rgba(45,212,191,0.12); }
-  .bg-green  { background: rgba(34,197,94,0.12); }
-  .bg-yellow { background: rgba(251,191,36,0.12); }
-  .bg-red    { background: rgba(248,113,113,0.12); }
-  .bg-blue   { background: rgba(96,165,250,0.12); }
-  .bg-pink   { background: rgba(244,114,182,0.12); }
-  .bg-orange { background: rgba(251,146,60,0.12); }
-
-  /* Branch / fork */
-  .branch-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-
+  /* ── Branch box ── */
   .branch-box {
-    width: 100%;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    overflow: hidden;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 14px; overflow: hidden;
+    animation: fadeUp 0.4s ease both; transition: border-color 0.2s;
   }
-
+  .branch-box:hover { border-color: var(--purple); }
   .branch-header {
-    padding: 16px 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    padding: 16px 20px; display: flex; align-items: center; gap: 12px;
     border-bottom: 1px solid var(--border);
   }
-
-  .branch-title { font-weight: 700; font-size: 15px; }
-  .branch-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-  .branch-paths {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .branch-path {
-    padding: 16px;
-  }
-
-  .branch-path:first-child {
-    border-right: 1px solid var(--border);
-  }
-
-  .branch-path-label {
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
+  .branch-title { font-weight:700; font-size:15px; }
+  .branch-sub   { font-size:12px; color:var(--muted); margin-top:2px; }
+  .branch-paths { display: grid; grid-template-columns: 1fr 1fr; }
+  .branch-path  { padding: 16px; }
+  .branch-path:first-child { border-right: 1px solid var(--border); }
+  .branch-path-label { font-size:10px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:10px; }
   .label-approve { color: var(--green); }
   .label-reject  { color: var(--red); }
-
   .branch-item {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: flex-start;
-    gap: 7px;
-    margin-bottom: 6px;
+    font-size:12px; color:var(--muted);
+    display:flex; align-items:flex-start; gap:7px; margin-bottom:6px;
   }
-
   .branch-item::before {
-    content: '';
-    width: 5px; height: 5px;
-    border-radius: 50%;
-    margin-top: 5px;
-    flex-shrink: 0;
+    content:''; width:5px; height:5px; border-radius:50%; margin-top:5px; flex-shrink:0;
   }
-
   .path-approve .branch-item::before { background: var(--green); }
   .path-reject  .branch-item::before { background: var(--red); }
 
-  /* Repeat / Referral final card */
+  /* ── Final card ── */
   .final-card {
     background: linear-gradient(135deg, rgba(124,111,247,0.12), rgba(45,212,191,0.08));
     border: 1px solid rgba(124,111,247,0.3);
-    border-radius: 14px;
-    padding: 20px;
-    text-align: center;
+    border-radius: 14px; padding: 20px; text-align: center;
+    animation: fadeUp 0.4s ease both;
   }
+  .final-icon  { font-size:28px; margin-bottom:10px; }
+  .final-title { font-weight:700; font-size:15px; margin-bottom:6px; }
+  .final-desc  { font-size:12px; color:var(--muted); }
+  .final-badges { display:flex; justify-content:center; gap:8px; margin-top:12px; flex-wrap:wrap; }
 
-  .final-icon { font-size: 28px; margin-bottom: 10px; }
-  .final-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
-  .final-desc { font-size: 12px; color: var(--muted); }
+  /* ── Tags ── */
+  .tag { display:inline-block; font-size:11px; font-weight:600; padding:3px 10px; border-radius:100px; }
+  .tag-green  { background:rgba(34,197,94,0.1);   color:var(--green); }
+  .tag-purple { background:rgba(124,111,247,0.1); color:var(--purple-light); }
+  .tag-teal   { background:rgba(45,212,191,0.1);  color:var(--teal); }
+  .tag-yellow { background:rgba(251,191,36,0.1);  color:var(--yellow); }
+  .tag-blue   { background:rgba(96,165,250,0.1);  color:var(--blue); }
 
-  .final-badges {
-    display: flex;
-    justify-content: center;
-    gap: 8px;
-    margin-top: 12px;
-    flex-wrap: wrap;
+  /* ── Icon bg ── */
+  .bg-purple { background:rgba(124,111,247,0.12); }
+  .bg-teal   { background:rgba(45,212,191,0.12); }
+  .bg-green  { background:rgba(34,197,94,0.12); }
+  .bg-yellow { background:rgba(251,191,36,0.12); }
+  .bg-blue   { background:rgba(96,165,250,0.12); }
+  .bg-orange { background:rgba(251,146,60,0.12); }
+  .bg-pink   { background:rgba(244,114,182,0.12); }
+
+  /* ── Produk styles ── */
+  .prod-header {
+    border-radius:16px; padding:24px; margin-bottom:20px;
+    display:flex; align-items:flex-start; gap:16px;
   }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(12px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .ph-blue   { background:rgba(96,165,250,0.08);  border:1px solid rgba(96,165,250,0.2); }
+  .ph-teal   { background:rgba(45,212,191,0.08);  border:1px solid rgba(45,212,191,0.2); }
+  .ph-yellow { background:rgba(251,191,36,0.08);  border:1px solid rgba(251,191,36,0.2); }
+  .prod-icon {
+    width:52px; height:52px; border-radius:14px;
+    display:flex; align-items:center; justify-content:center; font-size:24px; flex-shrink:0;
   }
+  .pi-blue   { background:rgba(96,165,250,0.15); }
+  .pi-teal   { background:rgba(45,212,191,0.15); }
+  .pi-yellow { background:rgba(251,191,36,0.15); }
+  .prod-name { font-size:20px; font-weight:800; letter-spacing:-0.3px; margin-bottom:4px; }
+  .prod-akad { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; margin-bottom:6px; }
+  .prod-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+  .c-blue   { color:var(--blue); }
+  .c-teal   { color:var(--teal); }
+  .c-yellow { color:var(--yellow); }
 
-  /* Animation delay per step */
-  .s1  { animation-delay: 0.05s; }
-  .s2  { animation-delay: 0.1s; }
-  .s3  { animation-delay: 0.15s; }
-  .s4  { animation-delay: 0.2s; }
-  .s5  { animation-delay: 0.25s; }
-  .s6  { animation-delay: 0.3s; }
-  .s7  { animation-delay: 0.35s; }
-  .s8  { animation-delay: 0.4s; }
-  .s9  { animation-delay: 0.45s; }
-  .s10 { animation-delay: 0.5s; }
-  .s11 { animation-delay: 0.55s; }
+  .section { margin-bottom:20px; }
+  .section-title { font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-bottom:10px; padding-left:2px; }
+
+  .info-card {
+    background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:18px 20px; margin-bottom:10px; transition:border-color 0.2s;
+  }
+  .info-card:hover { border-color:var(--dim); }
+  .info-card-title { font-weight:600; font-size:13px; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
+  .info-card-body  { font-size:13px; color:var(--muted); line-height:1.7; }
+  .info-card-body strong { color:var(--text); }
+
+  .item-list { display:flex; flex-direction:column; gap:6px; }
+  .item { display:flex; gap:10px; font-size:13px; color:var(--muted); line-height:1.5; align-items:flex-start; }
+  .item-dot { width:5px; height:5px; border-radius:50%; margin-top:7px; flex-shrink:0; }
+  .dot-blue   { background:var(--blue); }
+  .dot-teal   { background:var(--teal); }
+  .dot-yellow { background:var(--yellow); }
+  .dot-green  { background:var(--green); }
+  .dot-red    { background:var(--red); }
+
+  .formula {
+    display:flex; align-items:center; gap:8px;
+    background:var(--surface2); border:1px solid var(--border);
+    border-radius:10px; padding:12px 16px; margin-top:10px; flex-wrap:wrap; font-size:13px;
+  }
+  .formula-part { font-weight:600; padding:4px 10px; border-radius:6px; }
+  .formula-op   { color:var(--dim); font-size:16px; font-weight:700; }
+  .fp-blue   { background:rgba(96,165,250,0.12);  color:var(--blue); }
+  .fp-teal   { background:rgba(45,212,191,0.12);  color:var(--teal); }
+  .fp-yellow { background:rgba(251,191,36,0.12);  color:var(--yellow); }
+  .fp-green  { background:rgba(34,197,94,0.12);   color:var(--green); }
+  .fp-purple { background:rgba(124,111,247,0.12); color:var(--purple-light); }
+
+  .warn-card { background:rgba(248,113,113,0.06); border:1px solid rgba(248,113,113,0.2); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+  .warn-card-title { font-size:12px; font-weight:700; color:var(--red); margin-bottom:8px; }
+  .warn-card-body  { font-size:12px; color:var(--muted); line-height:1.6; }
+
+  .ok-card { background:rgba(34,197,94,0.06); border:1px solid rgba(34,197,94,0.2); border-radius:12px; padding:16px 18px; margin-bottom:10px; }
+  .ok-card-title { font-size:12px; font-weight:700; color:var(--green); margin-bottom:8px; }
+  .ok-card-body  { font-size:12px; color:var(--muted); line-height:1.6; }
+
+  .cta {
+    background:linear-gradient(135deg,rgba(124,111,247,0.12),rgba(45,212,191,0.08));
+    border:1px solid rgba(124,111,247,0.25);
+    border-radius:14px; padding:22px; text-align:center; margin-top:24px;
+  }
+  .cta-text { font-size:14px; font-weight:600; margin-bottom:12px; }
+  .cta-sub  { font-size:12px; color:var(--muted); margin-bottom:16px; }
+  .cta-btn {
+    display:inline-block; background:var(--purple); color:white;
+    font-weight:700; font-size:13px; padding:12px 28px;
+    border-radius:100px; text-decoration:none;
+    transition:background 0.2s, transform 0.15s;
+  }
+  .cta-btn:hover { background:var(--purple-light); transform:translateY(-2px); }
+
+  .two-col { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+
+  .s1{animation-delay:.05s} .s2{animation-delay:.1s}  .s3{animation-delay:.15s}
+  .s4{animation-delay:.2s}  .s5{animation-delay:.25s} .s6{animation-delay:.3s}
+  .s7{animation-delay:.35s} .s8{animation-delay:.4s}  .s9{animation-delay:.45s}
+  .s10{animation-delay:.5s} .s11{animation-delay:.55s}
+
+  @media(max-width:480px){
+    .two-col{grid-template-columns:1fr}
+    .branch-paths{grid-template-columns:1fr}
+    .branch-path:first-child{border-right:none;border-bottom:1px solid var(--border)}
+  }
 </style>
 </head>
 <body>
 
+<!-- TOPBAR -->
 <div class="topbar">
   <span>💼</span>
-  <span class="topbar-title">SOP Bisnis — KRESA</span>
-  <div class="topbar-live">
-    <div class="live-dot"></div>
-    LIVE
-  </div>
+  <span class="topbar-title">SOP Nasabah — KRESA</span>
+  <div class="topbar-live"><div class="live-dot"></div>LIVE</div>
 </div>
 
-<div class="hero">
-  <h1>Alur Proses Pengajuan</h1>
-  <p class="hero-sub">Standard Operating Procedure · Jual Beli · Dana Talang · Gadai</p>
+<!-- MAIN NAV -->
+<div class="main-nav">
+  <div class="mnav active" onclick="showPage('alur')">📋 Alur Pengajuan</div>
+  <div class="mnav"        onclick="showPage('produk')">🛒 Informasi Produk</div>
 </div>
 
-<div class="flow-wrap">
 
-  <!-- START -->
-  <div class="node-cap">
-    <div class="cap-pill">START</div>
+<!-- ══════════════════════════════════════════
+     PAGE 1 — ALUR PROSES PENGAJUAN
+══════════════════════════════════════════ -->
+<div class="page active" id="alur">
+
+  <div class="hero">
+    <div class="hero-icon">📋</div>
+    <h1>Alur Proses Pengajuan</h1>
+    <p class="hero-sub">Standard Operating Procedure · Jual Beli · Dana Talang · Gadai</p>
   </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="flow-wrap">
 
-  <!-- 1. Informasi Produk -->
-  <div class="step-card s1">
-    <div class="step-top">
-      <div class="step-icon bg-purple">📢</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 01</div>
-        <div class="step-title">Informasi Produk</div>
-        <div class="step-desc">Nasabah mendapatkan informasi produk dari petugas / owner sebelum mengajukan</div>
-        <div class="step-tags">
-          <span class="tag tag-purple">Jual Beli</span>
-          <span class="tag tag-teal">Dana Talang</span>
-          <span class="tag tag-yellow">Gadai</span>
+    <div class="node-cap"><div class="cap-pill">START</div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- 1 -->
+    <div class="step-card s1">
+      <div class="step-top">
+        <div class="step-icon bg-purple">📢</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 01</div>
+          <div class="step-title">Informasi Produk</div>
+          <div class="step-desc">Nasabah mendapatkan informasi produk dari petugas / owner sebelum mengajukan</div>
+          <div class="step-tags">
+            <span class="tag tag-blue">Jual Beli</span>
+            <span class="tag tag-teal">Dana Talang</span>
+            <span class="tag tag-yellow">Gadai</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  <!-- 2. Pengisian Form -->
-  <div class="step-card s2">
-    <div class="step-top">
-      <div class="step-icon bg-teal">📝</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 02</div>
-        <div class="step-title">Pengisian Form Pengajuan</div>
-        <div class="step-desc">
-          Buka aplikasi → Tap <a href="https://kresa.online/" target="_blank" style="color: var(--purple-light); font-weight: 600; text-decoration: none; border-bottom: 1px solid rgba(124,111,247,0.4);">"Daftar Sekarang"</a><br>
-          Isi data diri lengkap — siapkan <strong>KTP & KK</strong> untuk difoto atau dipilih dari galeri
-        </div>
-        <div class="step-tags">
-          <span class="tag tag-green">✓ KTP</span>
-          <span class="tag tag-green">✓ KK</span>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
-
-  <!-- 3. Verifikasi -->
-  <div class="step-card s3">
-    <div class="step-top">
-      <div class="step-icon bg-blue">🔍</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 03</div>
-        <div class="step-title">Verifikasi Data & Dokumen</div>
-        <div class="step-desc">Petugas memverifikasi kelengkapan dan keaslian data serta dokumen yang diunggah nasabah</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
-
-  <!-- 4. Analisa -->
-  <div class="step-card s4">
-    <div class="step-top">
-      <div class="step-icon bg-yellow">📊</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 04</div>
-        <div class="step-title">Analisa Kelayakan Nasabah</div>
-        <div class="step-desc">Penilaian kemampuan bayar, riwayat kredit, dan profil risiko nasabah secara internal</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
-
-  <!-- 5. Survey -->
-  <div class="step-card s5">
-    <div class="step-top">
-      <div class="step-icon bg-orange">🏠</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 05</div>
-        <div class="step-title">Survey Lapangan</div>
-        <div class="step-desc">Dilakukan jika diperlukan — kunjungan ke lokasi untuk verifikasi kondisi nyata nasabah atau barang jaminan</div>
-        <div class="step-tags">
-          <span class="tag tag-yellow">Jika Dibutuhkan</span>
+    <!-- 2 -->
+    <div class="step-card s2">
+      <div class="step-top">
+        <div class="step-icon bg-teal">📝</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 02</div>
+          <div class="step-title">Pengisian Form Pengajuan</div>
+          <div class="step-desc">
+            Buka aplikasi → Tap <a href="https://kresa.online/" target="_blank" style="color:var(--purple-light);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(124,111,247,0.4);">"Daftar Sekarang"</a><br>
+            Isi data diri lengkap — siapkan <strong>KTP & KK</strong> untuk difoto atau dipilih dari galeri
+          </div>
+          <div class="step-tags">
+            <span class="tag tag-green">✓ KTP</span>
+            <span class="tag tag-green">✓ KK</span>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  <!-- 6. Komite / Approval — BRANCH -->
-  <div class="branch-box s6 step-card">
-    <div class="branch-header">
-      <div class="step-icon bg-purple">⚖️</div>
-      <div>
-        <div class="branch-title">Komite / Approval Internal</div>
-        <div class="branch-sub">Keputusan persetujuan pengajuan</div>
-      </div>
-    </div>
-    <div class="branch-paths">
-      <div class="branch-path path-approve">
-        <div class="branch-path-label label-approve">✓ Disetujui</div>
-        <div class="branch-item">Lanjut ke proses akad</div>
-        <div class="branch-item">Nasabah dihubungi untuk jadwal akad</div>
-      </div>
-      <div class="branch-path path-reject">
-        <div class="branch-path-label label-reject">✗ Ditolak</div>
-        <div class="branch-item">Nasabah menerima notifikasi</div>
-        <div class="branch-item">Edukasi & saran perbaikan</div>
-        <div class="branch-item">Alur berakhir</div>
-      </div>
-    </div>
-  </div>
-
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
-
-  <!-- 7. Edukasi Akad -->
-  <div class="step-card s7">
-    <div class="step-top">
-      <div class="step-icon bg-teal">📖</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 07</div>
-        <div class="step-title">Edukasi Akad Syariah</div>
-        <div class="step-desc">Nasabah diedukasi mengenai akad yang digunakan — <strong>Murabahah, Qardh, Rahn</strong> — beserta hak dan kewajiban masing-masing pihak</div>
-        <div class="step-tags">
-          <span class="tag tag-teal">Murabahah</span>
-          <span class="tag tag-purple">Qardh</span>
-          <span class="tag tag-yellow">Rahn</span>
+    <!-- 3 -->
+    <div class="step-card s3">
+      <div class="step-top">
+        <div class="step-icon bg-blue">🔍</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 03</div>
+          <div class="step-title">Verifikasi Data & Dokumen</div>
+          <div class="step-desc">Petugas memverifikasi kelengkapan dan keaslian data serta dokumen yang diunggah nasabah</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  <!-- 8. Akad & Kontrak -->
-  <div class="step-card s8">
-    <div class="step-top">
-      <div class="step-icon bg-pink">🤝</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 08</div>
-        <div class="step-title">Akad & Penandatanganan Kontrak</div>
-        <div class="step-desc">Penandatanganan perjanjian antara nasabah dan owner sesuai akad syariah yang dipilih</div>
-        <div class="step-tags">
-          <span class="tag tag-green">✓ Kontrak Ditandatangani</span>
+    <!-- 4 -->
+    <div class="step-card s4">
+      <div class="step-top">
+        <div class="step-icon bg-yellow">📊</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 04</div>
+          <div class="step-title">Analisa Kelayakan Nasabah</div>
+          <div class="step-desc">Penilaian kemampuan bayar, riwayat kredit, dan profil risiko nasabah secara internal</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  <!-- 9. Pengadaan / Pencairan -->
-  <div class="step-card s9">
-    <div class="step-top">
-      <div class="step-icon bg-green">💸</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 09</div>
-        <div class="step-title">Pengadaan Barang / Pencairan Dana</div>
-        <div class="step-desc">
-          Owner membelikan barang (Jual Beli) atau mencairkan dana (Dana Talang / Gadai) sesuai akad yang disepakati
-        </div>
-        <div class="step-tags">
-          <span class="tag tag-green">✓ Dana / Barang Cair</span>
+    <!-- 5 -->
+    <div class="step-card s5">
+      <div class="step-top">
+        <div class="step-icon bg-orange">🏠</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 05</div>
+          <div class="step-title">Survey Lapangan</div>
+          <div class="step-desc">Dilakukan jika diperlukan — kunjungan ke lokasi untuk verifikasi kondisi nyata nasabah atau barang jaminan</div>
+          <div class="step-tags"><span class="tag tag-yellow">Jika Dibutuhkan</span></div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  <!-- 10. Monitoring -->
-  <div class="step-card s10">
-    <div class="step-top">
-      <div class="step-icon bg-blue">📡</div>
-      <div class="step-info">
-        <div class="step-num">Langkah 10</div>
-        <div class="step-title">Monitoring Pembayaran & Relationship</div>
-        <div class="step-desc">Pemantauan jadwal cicilan, notifikasi jatuh tempo, dan pembinaan hubungan baik dengan nasabah secara berkelanjutan</div>
-        <div class="step-tags">
-          <span class="tag tag-purple">Notifikasi Otomatis</span>
-          <span class="tag tag-teal">Relationship</span>
+    <!-- 6 BRANCH -->
+    <div class="branch-box s6 step-card">
+      <div class="branch-header">
+        <div class="step-icon bg-purple">⚖️</div>
+        <div>
+          <div class="branch-title">Komite / Approval Internal</div>
+          <div class="branch-sub">Keputusan persetujuan pengajuan</div>
+        </div>
+      </div>
+      <div class="branch-paths">
+        <div class="branch-path path-approve">
+          <div class="branch-path-label label-approve">✓ Disetujui</div>
+          <div class="branch-item">Lanjut ke proses akad</div>
+          <div class="branch-item">Nasabah dihubungi untuk jadwal akad</div>
+        </div>
+        <div class="branch-path path-reject">
+          <div class="branch-path-label label-reject">✗ Ditolak</div>
+          <div class="branch-item">Nasabah menerima notifikasi</div>
+          <div class="branch-item">Edukasi & saran perbaikan</div>
+          <div class="branch-item">Alur berakhir</div>
         </div>
       </div>
     </div>
-  </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
 
-  <!-- 11. Loyal / Repeat / Referral -->
-  <div class="final-card s11">
-    <div class="final-icon">🌟</div>
-    <div class="final-title">Nasabah Loyal</div>
-    <div class="final-desc">Nasabah dengan rekam jejak baik mendapat layanan prioritas, plafon lebih besar, dan menjadi sumber referral nasabah baru</div>
-    <div class="final-badges">
-      <span class="tag tag-green">Repeat Order</span>
-      <span class="tag tag-purple">Referral</span>
-      <span class="tag tag-teal">Plafon Naik</span>
+    <!-- 7 -->
+    <div class="step-card s7">
+      <div class="step-top">
+        <div class="step-icon bg-teal">📖</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 07</div>
+          <div class="step-title">Edukasi Akad Syariah</div>
+          <div class="step-desc">Nasabah diedukasi mengenai akad yang digunakan — <strong>Murabahah, Qardh, Rahn</strong> — beserta hak dan kewajiban masing-masing pihak</div>
+          <div class="step-tags">
+            <span class="tag tag-teal">Murabahah</span>
+            <span class="tag tag-purple">Qardh</span>
+            <span class="tag tag-yellow">Rahn</span>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- 8 -->
+    <div class="step-card s8">
+      <div class="step-top">
+        <div class="step-icon bg-pink">🤝</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 08</div>
+          <div class="step-title">Akad & Penandatanganan Kontrak</div>
+          <div class="step-desc">Penandatanganan perjanjian antara nasabah dan owner sesuai akad syariah yang dipilih</div>
+          <div class="step-tags"><span class="tag tag-green">✓ Kontrak Ditandatangani</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- 9 -->
+    <div class="step-card s9">
+      <div class="step-top">
+        <div class="step-icon bg-green">💸</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 09</div>
+          <div class="step-title">Pengadaan Barang / Pencairan Dana</div>
+          <div class="step-desc">Owner membelikan barang (Jual Beli) atau mencairkan dana (Dana Talang / Gadai) sesuai akad yang disepakati</div>
+          <div class="step-tags"><span class="tag tag-green">✓ Dana / Barang Cair</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- 10 -->
+    <div class="step-card s10">
+      <div class="step-top">
+        <div class="step-icon bg-blue">📡</div>
+        <div class="step-info">
+          <div class="step-num">Langkah 10</div>
+          <div class="step-title">Monitoring Pembayaran & Relationship</div>
+          <div class="step-desc">Pemantauan jadwal cicilan, notifikasi jatuh tempo, dan pembinaan hubungan baik dengan nasabah secara berkelanjutan</div>
+          <div class="step-tags">
+            <span class="tag tag-purple">Notifikasi Otomatis</span>
+            <span class="tag tag-teal">Relationship</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+
+    <!-- 11 FINAL -->
+    <div class="final-card s11">
+      <div class="final-icon">🌟</div>
+      <div class="final-title">Nasabah Loyal</div>
+      <div class="final-desc">Nasabah dengan rekam jejak baik mendapat layanan prioritas, plafon lebih besar, dan menjadi sumber referral nasabah baru</div>
+      <div class="final-badges">
+        <span class="tag tag-green">Repeat Order</span>
+        <span class="tag tag-purple">Referral</span>
+        <span class="tag tag-teal">Plafon Naik</span>
+      </div>
+    </div>
+
+    <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
+    <div class="node-cap"><div class="cap-pill end">END</div></div>
+
+  </div>
+</div><!-- /page alur -->
+
+
+<!-- ══════════════════════════════════════════
+     PAGE 2 — INFORMASI PRODUK
+══════════════════════════════════════════ -->
+<div class="page" id="produk">
+
+  <div class="hero">
+    <div class="hero-icon">🛒</div>
+    <h1>Informasi Produk</h1>
+    <p class="hero-sub">Pembiayaan Syariah · Jual Beli · Dana Talang · Gadai</p>
   </div>
 
-  <div class="arrow"><div class="arrow-line"></div><div class="arrow-head"></div></div>
-
-  <!-- END -->
-  <div class="node-cap">
-    <div class="cap-pill end">END</div>
+  <div class="tabs" id="produk-tabs">
+    <div class="tab t1 active" onclick="showSubTab('murabahah',0)">🛒 Jual Beli</div>
+    <div class="tab t2"        onclick="showSubTab('wakalah',1)">💵 Dana Talang</div>
+    <div class="tab t3"        onclick="showSubTab('rahn',2)">💎 Gadai</div>
   </div>
 
-</div>
+  <div class="content">
+
+    <!-- MURABAHAH -->
+    <div class="tab-pane active" id="produk-murabahah">
+      <div class="prod-header ph-blue">
+        <div class="prod-icon pi-blue">🛒</div>
+        <div>
+          <div class="prod-akad c-blue">Akad Murabahah</div>
+          <div class="prod-name">Jual Beli</div>
+          <div class="prod-desc">Pembiayaan barang dengan sistem jual beli syariah — owner beli barang atas permintaan nasabah, nasabah angsur sesuai harga yang disepakati di awal.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Cara Kerja</div>
+        <div class="info-card">
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-blue"></div><span>Nasabah mengajukan barang yang ingin dibeli</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Owner membeli barang tersebut atas nama sendiri</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Owner menjual ke nasabah dengan harga pokok + margin yang disepakati di awal</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Nasabah membayar secara angsuran bulanan sesuai tenor</span></div>
+          </div>
+          <div class="formula">
+            <span class="formula-part fp-blue">Harga Beli</span>
+            <span class="formula-op">+</span>
+            <span class="formula-part fp-purple">Margin</span>
+            <span class="formula-op">=</span>
+            <span class="formula-part fp-green">Harga Jual</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ketentuan Pembayaran</div>
+        <div class="two-col">
+          <div class="info-card"><div class="info-card-title">📅 Cicilan</div><div class="info-card-body">Dibayar setiap bulan pada tanggal yang disepakati saat akad. Jumlah cicilan tetap selama tenor berlangsung.</div></div>
+          <div class="info-card"><div class="info-card-title">📋 Transparansi</div><div class="info-card-body">Harga beli dan margin diketahui nasabah sejak awal. <strong>Tidak ada biaya tersembunyi.</strong></div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Keterlambatan Pembayaran</div>
+        <div class="warn-card"><div class="warn-card-title">⚠️ Denda Keterlambatan</div><div class="warn-card-body">Jika terlambat lebih dari <strong>3 hari</strong> dari tanggal jatuh tempo, dikenakan denda <strong>Rp 2.500 per hari</strong> keterlambatan.</div></div>
+        <div class="ok-card"><div class="ok-card-title">✓ Dana Denda untuk Sosial</div><div class="ok-card-body">Denda <strong>tidak menjadi hak owner</strong> — disalurkan sebagai dana sosial kepada fakir miskin sesuai prinsip syariah.</div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ketentuan Penting</div>
+        <div class="info-card">
+          <div class="info-card-title">📦 Barang & Garansi</div>
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-blue"></div><span>Setelah barang diterima, risiko kerusakan dan kehilangan menjadi tanggung jawab nasabah</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Garansi mengikuti garansi resmi pabrik/distributor — klaim langsung ke service center resmi</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Owner tidak memberikan garansi tambahan di luar garansi pabrik</span></div>
+          </div>
+        </div>
+        <div class="info-card">
+          <div class="info-card-title">⚖️ Jika Nasabah Meninggal Dunia</div>
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-blue"></div><span>Barang dapat dijual melalui musyawarah dengan ahli waris</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Hasil penjualan digunakan untuk melunasi sisa hutang terlebih dahulu</span></div>
+            <div class="item"><div class="item-dot dot-blue"></div><span>Kelebihan hasil penjualan diserahkan kepada ahli waris yang sah</span></div>
+          </div>
+        </div>
+        <div class="info-card"><div class="info-card-title">🏛 Penyelesaian Sengketa</div><div class="info-card-body">Diselesaikan secara musyawarah terlebih dahulu. Jika tidak tercapai, melalui <strong>Badan Arbitrase Syariah Nasional (Basyarnas)</strong> — keputusan final dan mengikat.</div></div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-text">Tertarik dengan produk Jual Beli?</div>
+        <div class="cta-sub">Ajukan sekarang melalui aplikasi KRESA</div>
+        <a href="https://kresa.online/" target="_blank" class="cta-btn">Ajukan Sekarang →</a>
+      </div>
+    </div>
+
+    <!-- WAKALAH -->
+    <div class="tab-pane" id="produk-wakalah">
+      <div class="prod-header ph-teal">
+        <div class="prod-icon pi-teal">💵</div>
+        <div>
+          <div class="prod-akad c-teal">Akad Wakalah bil Ujrah</div>
+          <div class="prod-name">Dana Talang</div>
+          <div class="prod-desc">Owner bertindak sebagai wakil untuk membayar kebutuhan nasabah, nasabah mengembalikan dana talangan beserta ujrah (upah jasa) yang disepakati.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Cara Kerja</div>
+        <div class="info-card">
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-teal"></div><span>Nasabah memberikan kuasa kepada owner untuk membayar kebutuhannya</span></div>
+            <div class="item"><div class="item-dot dot-teal"></div><span>Owner membayar dan mengurus proses sampai selesai</span></div>
+            <div class="item"><div class="item-dot dot-teal"></div><span>Nasabah mengembalikan dana talangan + ujrah secara cicilan</span></div>
+          </div>
+          <div class="formula">
+            <span class="formula-part fp-teal">Dana Talangan</span>
+            <span class="formula-op">+</span>
+            <span class="formula-part fp-purple">Ujrah</span>
+            <span class="formula-op">=</span>
+            <span class="formula-part fp-green">Total Kewajiban</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Yang Perlu Dipahami</div>
+        <div class="two-col">
+          <div class="ok-card"><div class="ok-card-title">✓ Dana Talangan</div><div class="ok-card-body">Bukan pinjaman berbunga. Nasabah hanya mengembalikan <strong>nominal yang sama</strong> — tidak ada tambahan atas dana talangan itu sendiri.</div></div>
+          <div class="ok-card"><div class="ok-card-title">✓ Ujrah (Upah Jasa)</div><div class="ok-card-body"><strong>Berdiri sendiri</strong> — kompensasi atas jasa pengurusan, bukan bunga, tidak dikaitkan dengan jumlah atau waktu.</div></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Keterlambatan Pembayaran</div>
+        <div class="warn-card"><div class="warn-card-title">⚠️ Denda Keterlambatan</div><div class="warn-card-body">Jika terlambat lebih dari <strong>3 hari</strong>, dikenakan denda <strong>Rp 2.500 per hari</strong> keterlambatan.</div></div>
+        <div class="ok-card"><div class="ok-card-title">✓ Dana Denda untuk Sosial</div><div class="ok-card-body">Denda <strong>tidak menjadi hak owner</strong> — disalurkan sebagai dana sosial kepada fakir miskin sesuai prinsip syariah.</div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ketentuan Penting</div>
+        <div class="info-card">
+          <div class="info-card-title">⚖️ Jika Nasabah Meninggal Dunia</div>
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-teal"></div><span>Kewajiban pelunasan sisa dana talangan beralih kepada ahli waris yang sah</span></div>
+            <div class="item"><div class="item-dot dot-teal"></div><span>Ahli waris wajib melunasi seluruh sisa kewajiban sesuai catatan pembukuan</span></div>
+          </div>
+        </div>
+        <div class="info-card"><div class="info-card-title">🏛 Penyelesaian Sengketa</div><div class="info-card-body">Diselesaikan secara musyawarah terlebih dahulu. Jika tidak tercapai, melalui <strong>Basyarnas</strong> — keputusan final dan mengikat.</div></div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-text">Butuh Dana Talangan?</div>
+        <div class="cta-sub">Ajukan sekarang melalui aplikasi KRESA</div>
+        <a href="https://kresa.online/" target="_blank" class="cta-btn">Ajukan Sekarang →</a>
+      </div>
+    </div>
+
+    <!-- RAHN -->
+    <div class="tab-pane" id="produk-rahn">
+      <div class="prod-header ph-yellow">
+        <div class="prod-icon pi-yellow">💎</div>
+        <div>
+          <div class="prod-akad c-yellow">Akad Qardh + Rahn + Ujrah</div>
+          <div class="prod-name">Gadai Syariah</div>
+          <div class="prod-desc">Nasabah mendapatkan pinjaman dengan menyerahkan barang jaminan. Pinjaman tanpa bunga, biaya yang ada adalah ujrah penjagaan barang — bukan riba.</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">3 Akad dalam Satu Produk</div>
+        <div class="info-card">
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-yellow"></div><span><strong>Qardh</strong> — Pinjaman tanpa bunga. Nasabah hanya wajib mengembalikan nominal yang dipinjam</span></div>
+            <div class="item"><div class="item-dot dot-yellow"></div><span><strong>Rahn</strong> — Barang jaminan diserahkan ke owner selama masa gadai sebagai penguat akad</span></div>
+            <div class="item"><div class="item-dot dot-yellow"></div><span><strong>Ujrah</strong> — Biaya penjagaan barang jaminan, berdiri sendiri dan bukan bunga</span></div>
+          </div>
+          <div class="formula">
+            <span class="formula-part fp-yellow">Pinjaman Pokok</span>
+            <span class="formula-op">+</span>
+            <span class="formula-part fp-purple">Biaya Penjagaan</span>
+            <span class="formula-op">=</span>
+            <span class="formula-part fp-green">Total Kewajiban</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ketentuan Barang Jaminan</div>
+        <div class="two-col">
+          <div class="info-card">
+            <div class="info-card-title">✓ Hak Nasabah</div>
+            <div class="info-card-body item-list">
+              <div class="item"><div class="item-dot dot-green"></div><span>Barang tetap milik nasabah</span></div>
+              <div class="item"><div class="item-dot dot-green"></div><span>Owner wajib jaga barang dengan baik</span></div>
+              <div class="item"><div class="item-dot dot-green"></div><span>Barang kembali setelah lunas (maks. 3 hari kerja)</span></div>
+            </div>
+          </div>
+          <div class="info-card">
+            <div class="info-card-title">⚠️ Ketentuan</div>
+            <div class="info-card-body item-list">
+              <div class="item"><div class="item-dot dot-yellow"></div><span>Nasabah tidak bisa pakai barang selama gadai</span></div>
+              <div class="item"><div class="item-dot dot-yellow"></div><span>Owner tidak boleh manfaatkan tanpa izin</span></div>
+              <div class="item"><div class="item-dot dot-yellow"></div><span>Nasabah jamin barang milik sah & bebas sengketa</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Keterlambatan Pembayaran</div>
+        <div class="warn-card"><div class="warn-card-title">⚠️ Denda Keterlambatan</div><div class="warn-card-body">Jika terlambat lebih dari <strong>3 hari</strong>, dikenakan denda <strong>Rp 2.500 per hari</strong>. Biaya penjagaan tertunggak dapat dipotong dari nilai barang jaminan saat dijual.</div></div>
+        <div class="ok-card"><div class="ok-card-title">✓ Dana Denda untuk Sosial</div><div class="ok-card-body">Denda <strong>tidak menjadi hak owner</strong> — disalurkan sebagai dana sosial kepada fakir miskin sesuai prinsip syariah.</div></div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Jika Tidak Lunas Sampai Jatuh Tempo</div>
+        <div class="info-card">
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-red"></div><span>Owner memberikan peringatan tertulis <strong>3 kali dalam 30 hari</strong></span></div>
+            <div class="item"><div class="item-dot dot-red"></div><span>Jika tetap tidak dilunasi, barang jaminan dijual</span></div>
+            <div class="item"><div class="item-dot dot-yellow"></div><span>Hasil penjualan: lunasi pinjaman pokok → biaya penjagaan → biaya penjualan</span></div>
+            <div class="item"><div class="item-dot dot-green"></div><span><strong>Sisa hasil penjualan dikembalikan kepada nasabah</strong></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">Ketentuan Penting</div>
+        <div class="info-card">
+          <div class="info-card-title">⚖️ Jika Nasabah Meninggal Dunia</div>
+          <div class="info-card-body item-list">
+            <div class="item"><div class="item-dot dot-yellow"></div><span>Ahli waris berhak melunasi sisa hutang dan biaya penjagaan</span></div>
+            <div class="item"><div class="item-dot dot-yellow"></div><span>Jika ahli waris tidak bersedia, barang gadai dijual sesuai ketentuan syariah</span></div>
+            <div class="item"><div class="item-dot dot-green"></div><span>Kelebihan hasil penjualan diserahkan kepada ahli waris yang sah</span></div>
+          </div>
+        </div>
+        <div class="info-card"><div class="info-card-title">🏛 Penyelesaian Sengketa</div><div class="info-card-body">Diselesaikan secara musyawarah terlebih dahulu. Jika tidak tercapai, melalui <strong>Basyarnas</strong> — keputusan final dan mengikat.</div></div>
+      </div>
+
+      <div class="cta">
+        <div class="cta-text">Mau Gadaikan Barang?</div>
+        <div class="cta-sub">Ajukan sekarang melalui aplikasi KRESA</div>
+        <a href="https://kresa.online/" target="_blank" class="cta-btn">Ajukan Sekarang →</a>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /page produk -->
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.mnav').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    const idx = {alur:0, produk:1};
+    document.querySelectorAll('.mnav')[idx[id]].classList.add('active');
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+
+  function showSubTab(tabId, idx) {
+    document.querySelectorAll('#produk .tab-pane').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('#produk-tabs .tab').forEach(t => t.classList.remove('active'));
+    document.getElementById('produk-' + tabId).classList.add('active');
+    document.querySelectorAll('#produk-tabs .tab')[idx].classList.add('active');
+  }
+</script>
 </body>
 </html>
